@@ -10,11 +10,11 @@
   "tier1Name": "AIRegReady SME EU AI Act Compliance Kit",
   "tier1PriceGbp": 119,
   "tier1LaunchPriceGbp": 79,
-  "tier1CheckoutUrl": "https://payhip.com/QuarterKitUK",
+  "tier1CheckoutUrl": "https://payhip.com/b/SLifw",
   "tier2Name": "AIRegReady Agency & DPO White-Label Toolkit",
   "tier2PriceGbp": 399,
   "tier2LaunchPriceGbp": 299,
-  "tier2CheckoutUrl": "https://payhip.com/QuarterKitUK",
+  "tier2CheckoutUrl": "https://payhip.com/b/DF4tY",
   "affiliates": [
     { "id": "vanta", "name": "Vanta", "badge": "Enterprise AI governance leader", "priceNote": "Custom SaaS pricing (free demo)", "bestFor": "Tech startups & SaaS teams automating SOC 2, ISO 42001 & EU AI Act controls.", "highlights": ["Automated evidence collection", "ISO 42001 & EU AI Act trust center", "Vendor AI risk tracking"], "url": "https://www.vanta.com/", "affiliateNote": "Swap with PartnerStack/Direct referral ($500–$1,500+ CPA)" },
     { "id": "drata", "name": "Drata", "badge": "Fast automated compliance", "priceNote": "Annual startup & mid-market plans", "bestFor": "Scaling AI companies mapping Annex III controls alongside GDPR & ISO 27001.", "highlights": ["Continuous control monitoring", "Policy & risk register templates", "300+ cloud integrations"], "url": "https://drata.com/", "affiliateNote": "Swap with PartnerStack/Impact link (high-ticket B2B CPA)" },
