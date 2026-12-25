@@ -19,6 +19,7 @@ if (fs.existsSync(DIST)) fs.rmSync(DIST, { recursive: true, force: true });
 ensureDir(DIST);
 copyFile("src/assets/styles.css", "assets/styles.css");
 copyFile("src/assets/app.js", "assets/app.js");
+copyFile("src/assets/audit.js", "assets/audit.js");
 copyFile("src/lib/aiRiskEngine.mjs", "assets/aiRiskEngine.mjs");
 
 writeOut("downloads/eu-ai-act-deadlines-2026-2028.ics", `BEGIN:VCALENDAR
@@ -70,7 +71,7 @@ const layout = ({ title, description, canonicalPath, ldBlocks = [], body, isHome
 </head><body>
 <header class="site-header"><div class="container nav-inner">
   <a class="brand" href="/"><span class="brand-mark" style="border-bottom-color:#dc2626;">AR</span><span>${esc(config.brand)}</span></a>
-  <nav class="nav-links"><a href="/#use-cases">Use Cases (${useCases.length})</a><a href="/annex-iii-high-risk/">High-Risk 2027</a><a href="/article-50-transparency/">Art. 50</a><a href="/consultants/">Consultants</a><a class="btn btn-primary btn-sm" href="/toolkit/">Compliance Kit (£${config.tier1LaunchPriceGbp})</a></nav>
+  <nav class="nav-links"><a href="/#use-cases">Use Cases (${useCases.length})</a><a href="/audit/">Free PDF Audit</a><a href="/annex-iii-high-risk/">High-Risk 2027</a><a href="/article-50-transparency/">Art. 50</a><a href="/consultants/">Consultants</a><a class="btn btn-primary btn-sm" href="/toolkit/">Compliance Kit (£${config.tier1LaunchPriceGbp})</a></nav>
 </div></header>
 <main>${body}</main>
 <footer class="site-footer"><div class="container"><div class="footer-grid">
@@ -121,7 +122,7 @@ reg("/", layout({
     <div class="eyebrow">Art. 50 Transparency LIVE &bull; Annex III High-Risk Deadline: 2 Dec 2027</div>
     <h1>EU AI Act Risk Classifier &amp; SME Fine Calculator</h1>
     <p class="lead">Instantly classify ${useCases.length}+ B2B AI systems, verify whether the Article 99 SME lower-cap rule applies, and download audit-ready compliance templates before enforcement hits.</p>
-    <div class="btn-row"><a class="btn btn-primary" href="#classifier">Classify Your AI System</a><a class="btn btn-secondary" href="/toolkit/">SME Compliance Kit (£${config.tier1LaunchPriceGbp})</a><a class="btn btn-secondary" href="/downloads/eu-ai-act-deadlines-2026-2028.ics" download>Free .ics Timeline</a></div>
+    <div class="btn-row"><a class="btn btn-primary" href="/audit/">Start Free PDF Audit</a><a class="btn btn-secondary" href="#classifier">Quick Risk Classifier</a><a class="btn btn-secondary" href="/toolkit/">SME Compliance Kit (£${config.tier1LaunchPriceGbp})</a><a class="btn btn-secondary" href="/downloads/eu-ai-act-deadlines-2026-2028.ics" download>Free .ics Timeline</a></div>
   </div></section>
   <section class="section"><div class="container">${calcWidget("hr")}</div></section>
   <section class="section" id="use-cases" style="padding-top:0;"><div class="container">
@@ -170,6 +171,81 @@ reg("/consultants/", layout({
   ldBlocks: [{ "@context": "https://schema.org", "@type": "Product", name: config.tier2Name, offers: { "@type": "Offer", price: String(config.tier2LaunchPriceGbp), priceCurrency: "GBP" } }],
   body: `<section class="hero hero-compact"><div class="container"><div class="eyebrow">B2B Unlimited-Client Licence</div><h1>White-Label EU AI Act Toolkit for DPOs &amp; Agencies</h1><a class="btn btn-primary" href="${esc(config.tier2CheckoutUrl)}" target="_blank" rel="noopener">Get Agency Licence — £${config.tier2LaunchPriceGbp}</a></div></section>`,
 }), { priority: "0.9" });
+
+reg("/audit/", layout({
+  title: `Free EU AI Act 10-Point Diagnostic Audit & PDF Report | ${config.brand}`,
+  description: "Run a 2-minute EU AI Act self-assessment across Article 5, Article 4, Article 50 & Annex III, calculate SME fine exposure, and print/download your Executive PDF Audit.",
+  canonicalPath: "/audit/",
+  ldBlocks: [{ "@context": "https://schema.org", "@type": "WebApplication", name: "AIRegReady EU AI Act Diagnostic PDF Audit", url: `${siteUrl}/audit/`, applicationCategory: "BusinessApplication", offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" } }],
+  body: `<style>
+@media print {
+  header.site-header, footer.site-footer, .no-print { display: none !important; }
+  body { background: #fff !important; }
+  .section { padding: 0 !important; }
+  .audit-report-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; }
+}
+.audit-q { border-bottom: 1px solid var(--border); padding: 14px 0; }
+.audit-q:last-child { border-bottom: none; }
+.audit-opts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 0.9rem; }
+.audit-opts label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+</style>
+<section class="hero hero-compact no-print"><div class="container">
+  <div class="eyebrow">Instant Diagnostic &bull; Print-Ready A4 PDF &bull; Zero Data Stored</div>
+  <h1>EU AI Act 10-Point Diagnostic Audit</h1>
+  <p class="lead">Answer 10 structured questions to generate a personalised readiness score, statutory fine ceiling, and printable Executive Remediation Report — 100% locally in your browser.</p>
+</div></section>
+<section class="section"><div class="container" data-ai-audit>
+  <form class="card no-print" data-audit-form style="margin-bottom:24px;">
+    <h2 style="margin-top:0;">1. Organisation Profile</h2>
+    <div class="two-col" style="margin-bottom:14px;">
+      <div class="field"><label for="audCo">Company / Team Name</label><input id="audCo" name="company" type="text" placeholder="Acme AI Ltd" style="width:100%;padding:10px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);"></div>
+      <div class="field"><label for="audTurn">Annual Global Turnover (€)</label><input id="audTurn" name="turnover" type="number" step="100000" value="2500000" style="width:100%;padding:10px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);"></div>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:0.92rem;cursor:pointer;"><input type="checkbox" name="isSme" checked> Qualifies as EU SME (&lt;250 staff &amp; &le;€50M turnover — lower fine cap applies)</label>
+
+    <h2 style="margin:10px 0 6px;">2. 10-Point Compliance Controls</h2>
+    ${[
+      ["q1_prohibited", "1. Article 5 Prohibited Practices Screen", "Verified none of your AI tools perform social scoring, subliminal manipulation, untargeted facial scraping, or workplace/school emotion recognition?", "yes", "partial", "no"],
+      ["q2_annex3", "2. Annex III High-Risk Classification", "Formally checked whether any tool is High-Risk (HR/CV screening, credit/insurance scoring, education grading, biometrics, safety)?", "yes", "partial", "no"],
+      ["q3_inventory", "3. Central AI System Inventory Register", "Single up-to-date AI System Register listing model name, vendor, owner, EU reach, and data processed?", "yes", "partial", "no"],
+      ["q4_literacy", "4. Staff AI Literacy Training (Article 4 — In Force)", "Staff using/overseeing AI received documented training on risks, bias, and safe prompting?", "yes", "partial", "no"],
+      ["q5_art50_chatbot", "5. Article 50 Chatbot & User Disclosure", "End users clearly see a notice when interacting with a chatbot, voice AI, or automated support system?", "yes", "partial", "no"],
+      ["q6_synthetic", "6. Synthetic Media & Watermarking", "AI-generated images, audio, video, or public-interest text outputs visibly labelled or watermarked?", "yes", "partial", "no"],
+      ["q7_data_gov", "7. Data Governance & Bias Testing (Article 10)", "Training/input datasets for automated scoring reviewed for accuracy, representation, and bias?", "yes", "partial", "no"],
+      ["q8_logging", "8. Technical Documentation & Event Logging", "Critical AI workflows retain audit logs (prompts, versions, timestamps) and basic technical docs?", "yes", "partial", "no"],
+      ["q9_oversight", "9. Human Oversight & Kill-Switch (Article 14)", "Trained human reviewer can override, pause, or shut down AI decisions affecting users/candidates?", "yes", "partial", "no"],
+      ["q10_vendors", "10. Vendor DPA & No-Training Clauses", "Vendor agreements exclude customer data from model training and support incident/conformity duties?", "yes", "partial", "no"],
+    ].map(([id, title, desc], idx) => `<div class="audit-q">
+      <strong>${esc(title)}</strong>
+      <p style="margin:3px 0 0;font-size:0.86rem;color:var(--ink-muted);">${esc(desc)}</p>
+      <div class="audit-opts">
+        <label><input type="radio" name="${id}" value="yes"${idx === 0 || idx === 3 ? "" : ""}> Yes</label>
+        <label><input type="radio" name="${id}" value="partial"${idx % 2 === 1 ? " checked" : ""}> Partial</label>
+        <label><input type="radio" name="${id}" value="no"${idx % 2 === 0 ? " checked" : ""}> No / Unsure</label>
+        <label><input type="radio" name="${id}" value="na"> N/A</label>
+      </div>
+    </div>`).join("\n    ")}
+
+    <div class="btn-row" style="margin-top:18px;">
+      <button type="button" class="btn btn-primary" data-audit-print>Download / Print Executive Audit PDF &rarr;</button>
+      <a class="btn btn-secondary" href="${esc(config.tier1CheckoutUrl)}" target="_blank" rel="noopener">Unlock Remediation Kit (£${config.tier1LaunchPriceGbp})</a>
+    </div>
+  </form>
+
+  <div data-audit-results></div>
+
+  <div class="card no-print" style="margin-top:24px;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;">
+    <div class="eyebrow" style="margin-bottom:8px;">Turn This Audit Into Finished Compliance Docs</div>
+    <h2 style="color:#fff;margin-top:0;">Close Every Flagged Gap Today (Save €15,000+ in Legal Fees)</h2>
+    <p style="color:#cbd5e1;max-width:68ch;">Download our editable AI Inventory Register (.xlsx), Staff AI Literacy Policy, Article 50 Chatbot Disclosures, and Annex III Risk Matrix — one-off purchase, zero subscriptions.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="${esc(config.tier1CheckoutUrl)}" target="_blank" rel="noopener">Get SME Remediation Kit &mdash; £${config.tier1LaunchPriceGbp}</a>
+      <a class="btn btn-secondary" href="${esc(config.tier2CheckoutUrl)}" target="_blank" rel="noopener">Agency / DPO White-Label Pack &mdash; £${config.tier2LaunchPriceGbp}</a>
+    </div>
+  </div>
+</div></section>
+<script type="module" src="/assets/audit.js"></script>`,
+}), { priority: "0.95", changefreq: "weekly" });
 
 reg("/toolkit/", layout({
   title: `AIRegReady SME EU AI Act Compliance Kits | ${config.brand}`,
